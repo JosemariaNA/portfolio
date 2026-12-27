@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Josemaría Napan | Desarrollador Web &amp; Ing. de Sistemas</title>
+  <meta
+    name="description"
+    content="Portafolio profesional de Josemaría Napan Aparcana, estudiante de VII ciclo de Ingeniería de Sistemas en la Universidad Nacional de Cañete. Disponible para proyectos freelance de desarrollo web."
+  />
+
+  <!-- Google Fonts: Pixel Art + Monospace legible -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fondo sutil tipo cuadrícula pixelada + partículas -->
+  <div class="pixel-bg-grid" aria-hidden="true"></div>
+  <canvas id="pixelParticles" class="pixel-particles" aria-hidden="true"></canvas>
+
+  <!-- Barra de navegación -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="#inicio" class="brand" aria-label="Inicio - Josemaría Napan">
+        <span class="brand-pixel-icon" aria-hidden="true">&gt;_</span>
+        <span class="brand-text">JOSEMARIA<span class="accent">.DEV</span></span>
+      </a>
+
+      <button
+        class="nav-toggle pixel-btn pixel-btn--ghost"
+        id="navToggle"
+        aria-expanded="false"
+        aria-controls="mainNav"
+        aria-label="Abrir menú de navegación"
+      >
+        MENU
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
+        <a href="#sobre-mi" class="nav-link">Sobre mí</a>
+        <a href="#habilidades" class="nav-link">Habilidades</a>
+        <a href="#proyectos" class="nav-link">Proyectos</a>
+        <a href="#contacto" class="nav-link">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO / INICIO -->
+    <section id="inicio" class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="status-badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>DISPONIBLE PARA PROYECTOS FREELANCE</span>
+          </div>
+
+          <p class="hero-kicker">INGENIERÍA DE SISTEMAS · VII CICLO</p>
+          <h1 class="hero-title">
+            Hola, soy <span class="accent">Josemaría Napan Aparcana</span>
+          </h1>
+          <p class="hero-subtitle">
+            Desarrollador Web enfocado en construir aplicaciones modernas, rápidas y escalables.
+            Estudiante en la <strong>Universidad Nacional de Cañete</strong> (Cañete, Lima).
+          </p>
+
+          <div class="hero-actions">
+            <a href="#proyectos" class="pixel-btn pixel-btn--primary">
+              Ver Proyectos
+            </a>
+            <a href="#contacto" class="pixel-btn pixel-btn--secondary">
+              Contratar / Contactar
+            </a>
+            <a
+              href="./assets/CV-Josemaria-Napan.pdf"
+              id="cvButton"
+              class="pixel-btn pixel-btn--ghost"
+              download
+            >
+              Descargar CV
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            <div class="meta-item">
+              <span class="meta-label">UBICACIÓN</span>
+              <span class="meta-value">Cañete, Lima - Perú</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">ESPECIALIDAD</span>
+              <span class="meta-value">Desarrollo Web Full Stack</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">MODALIDAD</span>
+              <span class="meta-value">Freelance / Remoto</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta de personaje / Avatar Pixel Art SVG -->
+        <aside class="hero-card pixel-box" aria-label="Tarjeta de perfil técnico">
+          <div class="pixel-window-bar">
+            <span class="window-title">PLAYER_PROFILE.EXE</span>
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div class="avatar-stage">
+            <!-- Pixel Art SVG hecho a medida (desarrollador con laptop) -->
+            <svg
+              class="pixel-avatar"
+              viewBox="0 0 32 32"
+              width="192"
+              height="192"
+              shape-rendering="crispEdges"
+              role="img"
+              aria-label="Ilustración pixel art de desarrollador web"
+            >
+              <!-- Fondo cielo nocturno -->
+              <rect width="32" height="32" fill="#131926" />
+              <rect x="3" y="4" width="1" height="1" fill="#38bdf8" />
+              <rect x="27" y="6" width="1" height="1" fill="#4ade80" />
+              <rect x="24" y="3" width="1" height="1" fill="#facc15" />
+              <rect x="6" y="9" width="1" height="1" fill="#64748b" />
+
+              <!-- Cabello -->
+              <rect x="11" y="5" width="10" height="3" fill="#1e1b2e" />
+              <rect x="10" y="7" width="12" height="3" fill="#1e1b2e" />
+              <rect x="10" y="10" width="2" height="3" fill="#1e1b2e" />
+              <rect x="20" y="10" width="2" height="3" fill="#1e1b2e" />
+
+              <!-- Rostro -->
+              <rect x="12" y="8" width="8" height="7" fill="#f1c27d" />
+              <rect x="11" y="10" width="1" height="3" fill="#e0ac69" />
+              <rect x="20" y="10" width="1" height="3" fill="#e0ac69" />
+
+              <!-- Lentes pixelados -->
+              <rect x="12" y="10" width="3" height="2" fill="#0f172a" />
+              <rect x="17" y="10" width="3" height="2" fill="#0f172a" />
+              <rect x="15" y="10" width="2" height="1" fill="#38bdf8" />
+              <rect x="13" y="10" width="1" height="1" fill="#38bdf8" />
+              <rect x="18" y="10" width="1" height="1" fill="#38bdf8" />
+
+              <!-- Sonrisa -->
+              <rect x="15" y="13" width="2" height="1" fill="#9a5b3c" />
+
+              <!-- Cuello y polera -->
+              <rect x="14" y="15" width="4" height="1" fill="#e0ac69" />
+              <rect x="9" y="16" width="14" height="8" fill="#1d4ed8" />
+              <rect x="11" y="16" width="10" height="8" fill="#2563eb" />
+              <rect x="14" y="17" width="4" height="1" fill="#4ade80" />
+
+              <!-- Escritorio y Laptop -->
+              <rect x="4" y="24" width="24" height="2" fill="#334155" />
+              <rect x="4" y="26" width="24" height="6" fill="#1e293b" />
+              <rect x="10" y="18" width="12" height="6" fill="#0f172a" />
+              <rect x="11" y="19" width="10" height="4" fill="#0284c7" />
+              <!-- Líneas de código en pantalla -->
+              <rect x="12" y="20" width="4" height="1" fill="#4ade80" />
+              <rect x="17" y="20" width="3" height="1" fill="#facc15" />
+              <rect x="12" y="21" width="6" height="1" fill="#e2e8f0" />
+            </svg>
+          </div>
+
+          <div class="stat-bars">
+            <div class="stat-row">
+              <div class="stat-head">
+                <span>LVL 07</span>
+                <span>ING. SISTEMAS (UNDC)</span>
+              </div>
+              <div class="pixel-progress" aria-label="Progreso académico: 7 de 10 ciclos">
+                <div class="pixel-progress-fill" style="width: 70%"></div>
+              </div>
+            </div>
+
+            <div class="stat-row">
+              <div class="stat-head">
+                <span>FRONTEND</span>
+                <span>HTML/JS/TS/REACT/VUE</span>
+              </div>
+              <div class="pixel-progress">
+                <div class="pixel-progress-fill pixel-progress-fill--cyan" style="width: 90%"></div>
+              </div>
+            </div>
+
+            <div class="stat-row">
+              <div class="stat-head">
+                <span>BACKEND &amp; DB</span>
+                <span>NODE/PHP/PY/JAVA/SQL</span>
+              </div>
+              <div class="pixel-progress">
+                <div class="pixel-progress-fill pixel-progress-fill--amber" style="width: 82%"></div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SOBRE MÍ -->
+    <section id="sobre-mi" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">01 // PERFIL</span>
+          <h2 class="section-title">Sobre mí</h2>
+        </div>
+
+        <div class="about-grid">
+          <article class="pixel-box about-card" data-reveal>
+            <h3 class="card-heading">Enfoque profesional</h3>
+            <p>
+              Soy estudiante de <strong>VII ciclo de Ingeniería de Sistemas</strong> en la
+              <strong>Universidad Nacional de Cañete</strong> (Cañete, Lima). Me dedico al
+              desarrollo web con foco en crear interfaces limpias, responsivas y sistemas bien
+              estructurados tanto en el frontend como en el backend.
+            </p>
+            <p>
+              Actualmente colaboro en <strong>proyectos freelance</strong>, ayudando a negocios,
+              emprendimientos y equipos a transformar ideas en aplicaciones web funcionales,
+              mantenibles y listas para producción.
+            </p>
+          </article>
+
+          <aside class="pixel-box about-highlights" data-reveal>
+            <h3 class="card-heading">¿Qué aporto a tu proyecto?</h3>
+            <ul class="pixel-list">
+              <li>Desarrollo frontend moderno con React, Vue, TypeScript y Tailwind CSS.</li>
+              <li>Integración con APIs REST y backends en Node.js, PHP, Python o Java.</li>
+              <li>Diseño de bases de datos relacionales en MySQL y PostgreSQL.</li>
+              <li>Control de versiones ordenado con Git/GitHub y pruebas con Postman.</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- HABILIDADES -->
+    <section id="habilidades" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">02 // INVENTARIO TÉCNICO</span>
+          <h2 class="section-title">Habilidades y Tecnologías</h2>
+          <p class="section-desc">
+            Stack técnico organizado por área de desarrollo.
+          </p>
+        </div>
+
+        <!-- Filtros interactivos -->
+        <div class="filter-bar" role="tablist" aria-label="Filtrar habilidades por categoría">
+          <button class="pixel-btn pixel-btn--filter is-active" data-skill-filter="all" role="tab" aria-selected="true">
+            Todas
+          </button>
+          <button class="pixel-btn pixel-btn--filter" data-skill-filter="frontend" role="tab" aria-selected="false">
+            Frontend
+          </button>
+          <button class="pixel-btn pixel-btn--filter" data-skill-filter="backend" role="tab" aria-selected="false">
+            Backend &amp; BD
+          </button>
+          <button class="pixel-btn pixel-btn--filter" data-skill-filter="tools" role="tab" aria-selected="false">
+            Herramientas
+          </button>
+        </div>
+
+        <div class="skills-grid" id="skillsGrid">
+          <!-- Frontend -->
+          <div class="pixel-box skill-card" data-category="frontend" data-reveal>
+            <div class="skill-card-head">
+              <span class="skill-badge skill-badge--front">FRONTEND</span>
+              <span class="skill-count">08</span>
+            </div>
+            <h3 class="skill-title">Interfaces &amp; Cliente</h3>
+            <div class="chip-list">
+              <span class="pixel-chip">HTML5</span>
+              <span class="pixel-chip">CSS3</span>
+              <span class="pixel-chip">JavaScript</span>
+              <span class="pixel-chip">TypeScript</span>
+              <span class="pixel-chip">React</span>
+              <span class="pixel-chip">Vue</span>
+              <span class="pixel-chip">Tailwind CSS</span>
+              <span class="pixel-chip">Bootstrap</span>
+            </div>
+          </div>
+
+          <!-- Backend & Bases de datos -->
+          <div class="pixel-box skill-card" data-category="backend" data-reveal>
+            <div class="skill-card-head">
+              <span class="skill-badge skill-badge--back">BACKEND &amp; BD</span>
+              <span class="skill-count">06</span>
+            </div>
+            <h3 class="skill-title">Servidor &amp; Datos</h3>
+            <div class="chip-list">
+              <span class="pixel-chip">Node.js</span>
+              <span class="pixel-chip">PHP</span>
+              <span class="pixel-chip">Python</span>
+              <span class="pixel-chip">Java</span>
+              <span class="pixel-chip">MySQL</span>
+              <span class="pixel-chip">PostgreSQL</span>
+            </div>
+          </div>
+
+          <!-- Herramientas -->
+          <div class="pixel-box skill-card" data-category="tools" data-reveal>
+            <div class="skill-card-head">
+              <span class="skill-badge skill-badge--tools">HERRAMIENTAS</span>
+              <span class="skill-count">03</span>
+            </div>
+            <h3 class="skill-title">Flujo &amp; Testing</h3>
+            <div class="chip-list">
+              <span class="pixel-chip">Git</span>
+              <span class="pixel-chip">GitHub</span>
+              <span class="pixel-chip">Postman</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROYECTOS DESTACADOS -->
+    <section id="proyectos" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">03 // MISIONES COMPLETADAS</span>
+          <h2 class="section-title">Proyectos Destacados</h2>
+          <p class="section-desc">
+            Espacio preparado para tus proyectos reales. Puedes editarlos fácilmente en el archivo
+            <code>script.js</code>.
+          </p>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Renderizado dinámicamente desde script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">04 // CONEXIÓN</span>
+          <h2 class="section-title">Trabajemos juntos</h2>
+          <p class="section-desc">
+            ¿Tienes un proyecto freelance o una idea web en mente? Escríbeme directamente.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="pixel-box contact-card" data-reveal>
+            <h3 class="card-heading">Canales directos</h3>
+            <p class="contact-note">
+              Respondo rápido por correo electrónico y LinkedIn. También puedes revisar mi código y
+              repositorios públicos en GitHub.
+            </p>
+
+            <div class="contact-links">
+              <a
+                href="mailto:napanjosemaria@gmail.com"
+                class="contact-item"
+              >
+                <span class="contact-label">EMAIL</span>
+                <span class="contact-value">napanjosemaria@gmail.com</span>
+              </a>
+
+              <a
+                href="https://github.com/JosemariaNA"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-item"
+              >
+                <span class="contact-label">GITHUB</span>
+                <span class="contact-value">github.com/JosemariaNA</span>
+              </a>
+
+              <a
+                href="https://www.linkedin.com/in/josemar%C3%ADa-napan-aparcana-a446a7332/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-item"
+              >
+                <span class="contact-label">LINKEDIN</span>
+                <span class="contact-value">Josemaría Napan Aparcana</span>
+              </a>
+            </div>
+
+            <div class="contact-actions">
+              <button type="button" class="pixel-btn pixel-btn--primary" id="copyEmailBtn">
+                Copiar Correo
+              </button>
+              <a
+                href="./assets/CV-Josemaria-Napan.pdf"
+                id="cvButtonFooter"
+                class="pixel-btn pixel-btn--secondary"
+                download
+              >
+                Descargar CV
+              </a>
+            </div>
+          </div>
+
+          <div class="pixel-box terminal-card" data-reveal aria-label="Resumen rápido de disponibilidad">
+            <div class="pixel-window-bar">
+              <span class="window-title">FREELANCE_STATUS.SH</span>
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="terminal-body">
+              <p><span class="prompt">$</span> whoami</p>
+              <p class="term-out">Josemaría Napan Aparcana</p>
+              <p><span class="prompt">$</span> study --current</p>
+              <p class="term-out">Ing. de Sistemas (VII Ciclo) - UNDC</p>
+              <p><span class="prompt">$</span> location</p>
+              <p class="term-out">Cañete, Lima, Perú</p>
+              <p><span class="prompt">$</span> status --freelance</p>
+              <p class="term-out term-out--green">[OK] Disponible para landing pages, sistemas web y APIs.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        &copy; <span id="currentYear"></span> Josemaría Napan Aparcana · Hecho con estética Pixel Art.
+      </p>
+      <a href="#inicio" class="footer-top">▲ Subir</a>
+    </div>
+  </footer>
+
+  <!-- Toast de notificación pixel art -->
+  <div class="pixel-toast" id="pixelToast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
